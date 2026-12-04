@@ -1,0 +1,8 @@
+Collections: a balance payment settles the oldest open invoices
+
+A collection taken on the balance lowered the customer's debt but left every invoice showing its
+own open amount, so the customer page could read balance zero next to an invoice still unpaid. The
+payment now allocates to the oldest open invoices in the currency being paid, up to the debt, and
+stores those allocations so cancelling the collection opens the invoices again. An overpayment
+still goes to credit rather than being spread over invoices. The collection keeps the mode the
+user chose.
