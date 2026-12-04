@@ -14,6 +14,7 @@ function AnimStat({ value, prefix = '' }) {
 
 export default function Products() {
   const [modal, setModal] = useState(false);
+  const [openingStockModal, setOpeningStockModal] = useState(false);
   const [toast, setToast] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [currencyFilter, setCurrencyFilter] = useState('All');
@@ -74,7 +75,7 @@ export default function Products() {
           <button onClick={handleExport} className="flex items-center gap-1.5 px-4 py-2 text-sm text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 transition-all">
             <Download className="w-4 h-4" /> Excel
           </button>
-          <button className="flex items-center gap-1.5 px-4 py-2 text-sm text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 transition-all">{t.openingStock || 'Opening stock'}</button>
+          <button onClick={() => setOpeningStockModal(true)} className="flex items-center gap-1.5 px-4 py-2 text-sm text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 transition-all">{t.openingStock || 'Opening stock'}</button>
           <button onClick={() => setModal(true)} className="flex items-center gap-1.5 px-4 py-2 text-sm btn-primary">
             <Plus className="w-4 h-4" /> {t.newProduct || 'New product'}
           </button>
@@ -217,6 +218,13 @@ export default function Products() {
             </div>
           </div>
           <button onClick={handleCreate} className="w-full py-2.5 btn-primary">{t.save || 'Save'}</button>
+        </div>
+      </Modal>
+
+      <Modal open={openingStockModal} onClose={() => setOpeningStockModal(false)} title={t.editOpeningStock || 'Edit Opening Stock'}>
+        <div className="space-y-4">
+          <p className="text-sm text-gray-600">{t.openingStockDesc || 'Set the initial stock quantities for products.'}</p>
+          <p className="text-xs text-gray-400 italic">{t.formComingSoon}</p>
         </div>
       </Modal>
 

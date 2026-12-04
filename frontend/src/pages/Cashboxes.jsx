@@ -119,10 +119,12 @@ export default function Cashboxes() {
             <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.from} *</label><select className="input-field">{cashboxes.map(cb => <option key={cb._id || cb.id} value={cb._id || cb.id}>{cb.name}</option>)}</select></div>
             <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.to} *</label><select className="input-field">{cashboxes.map(cb => <option key={cb._id || cb.id} value={cb._id || cb.id}>{cb.name}</option>)}</select></div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.amount} *</label><input type="text" placeholder="0.00" className="input-field" /></div>
             <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.rate}</label><input type="text" placeholder="1.00" className="input-field" /></div>
+            <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.commission} (%)</label><input type="text" placeholder="0.00" className="input-field" /></div>
           </div>
+          <div className="p-3 bg-amber-50 rounded-lg border border-amber-100 text-xs text-amber-700">{t.commissionNote}</div>
           <p className="text-xs text-gray-400 italic">{t.formComingSoon}</p>
         </div>
       </Modal>

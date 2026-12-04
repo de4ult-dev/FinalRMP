@@ -150,6 +150,15 @@ export default function UsersPermissions() {
             <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.role} *</label><select className="input-field">{roles.map(r => <option key={r.name}>{r.name}</option>)}</select></div>
             <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.department}</label><select className="input-field"><option>Management</option><option>Sales</option><option>Inventory</option><option>Finance</option><option>Operations</option></select></div>
           </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.aiAccessLevel}</label>
+            <select className="input-field">
+              <option value="NONE">{t.noAccess}</option>
+              <option value="READ">{t.readOnly}</option>
+              <option value="FULL">{t.fullAccess}</option>
+            </select>
+            <p className="text-xs text-gray-400 mt-1">{t.aiAccessNote}</p>
+          </div>
           <p className="text-xs text-gray-400 italic">{t.formComingSoon}</p>
         </div>
       </Modal>
@@ -191,6 +200,15 @@ export default function UsersPermissions() {
             <div className="grid grid-cols-2 gap-3">
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.role} *</label><select className="input-field" defaultValue={editUser.role}>{roles.map(r => <option key={r.name}>{r.name}</option>)}</select></div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1.5">{t.status}</label><select className="input-field" defaultValue={editUser.status || 'Active'}><option>Active</option><option>Inactive</option><option>Suspended</option></select></div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.aiAccessLevel}</label>
+              <select className="input-field" defaultValue={editUser.aiAccess || 'NONE'}>
+                <option value="NONE">{t.noAccess}</option>
+                <option value="READ">{t.readOnly}</option>
+                <option value="FULL">{t.fullAccess}</option>
+              </select>
+              <p className="text-xs text-gray-400 mt-1">{t.aiAccessNote}</p>
             </div>
             <p className="text-xs text-gray-400 italic">{t.formComingSoon}</p>
           </div>

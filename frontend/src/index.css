@@ -116,3 +116,9 @@
     @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-200 cursor-pointer;
   }
 }
+
+/* RTL: widen the gap between action buttons in table rows */
+[dir="rtl"] td .flex.items-center.gap-1,
+[dir="rtl"] td .flex.items-center.gap-2 {
+  gap: 0.5rem;
+}

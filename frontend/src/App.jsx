@@ -24,6 +24,9 @@ import Reports from './pages/Reports';
 import DefaultAI from './pages/DefaultAI';
 import WhatsAppAgent from './pages/WhatsAppAgent';
 import UsersPermissions from './pages/UsersPermissions';
+import Proformas from './pages/Proformas';
+import PurchaseReturns from './pages/PurchaseReturns';
+import AuditLog from './pages/AuditLog';
 
 function App() {
   return (
@@ -54,6 +57,9 @@ function App() {
                   <Route path="/reports" element={<Reports />} />
                   <Route path="/default-ai" element={<DefaultAI />} />
                   <Route path="/whatsapp-agent" element={<WhatsAppAgent />} />
+                  <Route path="/proformas" element={<Proformas />} />
+                  <Route path="/purchase-returns" element={<PurchaseReturns />} />
+                  <Route path="/audit-log" element={<AuditLog />} />
                   <Route path="/users-permissions" element={<UsersPermissions />} />
                 </Route>
               </Route>

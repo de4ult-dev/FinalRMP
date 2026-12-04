@@ -12,6 +12,7 @@ export default function NewCustomer() {
   const [form, setForm] = useState({
     name: '', company: '', email: '', phone: '', city: '', address: '',
     tin: '', creditLimitUsd: '', creditLimitKz: '', notes: '',
+    customerType: 'CASH', openingBalanceUsd: '', openingBalanceKz: '',
   });
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
@@ -30,6 +31,8 @@ export default function NewCustomer() {
         address: form.address || undefined,
         tin: form.tin || undefined,
         creditLimit: { USD: parseFloat(form.creditLimitUsd) || 0, Kz: parseFloat(form.creditLimitKz) || 0 },
+        customerType: form.customerType,
+        openingBalance: { USD: parseFloat(form.openingBalanceUsd) || 0, Kz: parseFloat(form.openingBalanceKz) || 0 },
         notes: form.notes || undefined,
       });
       navigate('/customers');
@@ -114,6 +117,35 @@ export default function NewCustomer() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="bg-white rounded-xl border border-gray-200 p-6 card-hover opacity-0 animate-slide-up" style={{ animationDelay: '0.25s' }}>
+          <h2 className="text-base font-semibold text-gray-900 mb-4">{t.customerTypeTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.customerType} *</label>
+              <select value={form.customerType} onChange={update('customerType')} className="input-field">
+                <option value="CASH">{t.cashCustomer}</option>
+                <option value="CREDIT">{t.creditCustomer}</option>
+                <option value="WHOLESALE">{t.wholesaleCustomer}</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.openingBalanceUsd}</label>
+              <div className="relative group">
+                <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-teal-500 transition-colors" />
+                <input type="text" placeholder="0.00" value={form.openingBalanceUsd} onChange={update('openingBalanceUsd')} className="input-field pl-9" />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.openingBalanceKz}</label>
+              <div className="relative group">
+                <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-teal-500 transition-colors" />
+                <input type="text" placeholder="0.00" value={form.openingBalanceKz} onChange={update('openingBalanceKz')} className="input-field pl-9" />
+              </div>
+            </div>
+          </div>
+          <p className="text-xs text-gray-400 mt-2">{t.openingBalanceNote}</p>
         </div>
 
         <div className="bg-white rounded-xl border border-gray-200 p-6 card-hover opacity-0 animate-slide-up" style={{ animationDelay: '0.3s' }}>

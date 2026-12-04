@@ -2,7 +2,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Building2, Package, Ship, ArrowLeftRight, Repeat,
   FileText, RotateCcw, Wallet, Landmark, Receipt, BarChart3, Sparkles,
-  MessageCircle, Shield, ChevronLeft, ChevronRight
+  MessageCircle, Shield, ChevronLeft, ChevronRight, FileCheck, Undo2, ClipboardList
 } from 'lucide-react';
 import Logo from './Logo';
 import { useSidebar } from '../context/SidebarContext';
@@ -27,9 +27,11 @@ export default function Sidebar() {
       { icon: Ship, label: t.purchasingContainers, path: '/purchasing' },
       { icon: ArrowLeftRight, label: t.workerTransfers, path: '/worker-transfers' },
       { icon: Repeat, label: t.productExchange, path: '/product-exchange' },
+      { icon: Undo2, label: t.purchaseReturns, path: '/purchase-returns' },
     ]},
     { label: t.sales, items: [
       { icon: FileText, label: t.salesInvoices, path: '/sales-invoices' },
+      { icon: FileCheck, label: t.proformas, path: '/proformas' },
       { icon: RotateCcw, label: t.returns, path: '/returns' },
     ]},
     { label: t.finance, items: [
@@ -39,6 +41,7 @@ export default function Sidebar() {
     ]},
     { label: t.reports, items: [
       { icon: BarChart3, label: t.reports, path: '/reports' },
+      { icon: ClipboardList, label: t.auditLog, path: '/audit-log' },
     ]},
     { label: t.intelligenceMessaging, items: [
       { icon: Sparkles, label: t.defaultAI, path: '/default-ai' },

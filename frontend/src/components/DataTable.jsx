@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Search, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Filter, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function DataTable({ columns, data, searchPlaceholder = 'Search...', onRowClick, actions }) {
+export default function DataTable({ columns, data, searchPlaceholder = 'Search...', onRowClick, actions, loading }) {
   const [search, setSearch] = useState('');
   const [sortCol, setSortCol] = useState(null);
   const [sortDir, setSortDir] = useState('asc');
