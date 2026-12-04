@@ -41,16 +41,17 @@ async function request(path, options = {}) {
   let res = await fetch(url, { ...options, headers });
 
   if (res.status === 401 && refreshToken && !options._retried) {
-    const refreshRes = await fetch(`${API_BASE}/auth/login`, {
+    const refreshRes = await fetch(`${API_BASE}/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken }),
     });
     if (refreshRes.ok) {
       const data = await refreshRes.json();
-      if (data.accessToken) {
-        setTokens(data.accessToken, data.refreshToken || refreshToken);
-        headers.Authorization = `Bearer ${data.accessToken}`;
+      const newAccess = data.accessToken || data.token;
+      if (newAccess) {
+        setTokens(newAccess, data.refreshToken || refreshToken);
+        headers.Authorization = `Bearer ${newAccess}`;
         res = await fetch(url, { ...options, headers, _retried: true });
       }
     }

@@ -26,15 +26,15 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (identifier, password, remember = false) => {
-    const res = await api.post('/auth/login', { identifier, password, remember });
-    setTokens(res.accessToken, res.refreshToken);
+    const res = await api.post('/auth/login', { username: identifier, password, rememberMe: remember });
+    setTokens(res.token || res.accessToken, res.refreshToken);
     setUser(res.user);
     return res;
   };
 
   const signup = async (data) => {
     const res = await api.post('/auth/signup', data);
-    setTokens(res.accessToken, res.refreshToken);
+    setTokens(res.token || res.accessToken, res.refreshToken);
     setUser(res.user);
     return res;
   };
