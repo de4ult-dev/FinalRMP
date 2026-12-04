@@ -1,0 +1,40 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+
+.model-cache
+.env
+node_modules/
+.model-cache/
+embed-test*.js
+seed-demo.js
+scripts/seed-invoice-items.js
+uploads/
